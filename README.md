@@ -1,18 +1,36 @@
 # Welcome
+This is Commune!
+ 
+A real-time, minimalistic, chatting application created as a student project.
+
+
+
+## What is Commune?
+
+Commune is a prototype alternative to other applications like Discord, exploring the possibility of a program with similar use-cases under with a more casual theme.
+
+Ideally, this project also explores the posibility of greater user customization in comparison to competitors, lowering the amount of monetary barriers for such cusotmization. 
+
+
+
+## Who is This For?
+
+
+
+## How to Use
+
+
 
 ## Disclosure
 
 _Commune was created using the Lama Chat Dev Starter Template, and developed alonside their video tutorial._
 
+_This applciation does not save user-generated media, as the backend for doing so is based off of a paid-subscription. Thus, any media shared is only visible given the current session._
+
 _The template provides a minimal setup to get React working in Vite with HMR and some ESLint rules._
 
 _AI Assistance was used in this programs development._
 
-## What is Commune?
-
-## Who is This For?
-
-## How to Use
 
 
 # Credits

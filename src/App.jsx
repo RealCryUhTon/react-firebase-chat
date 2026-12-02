@@ -5,7 +5,7 @@ import Login from './components/login/login'
 import Notif from './components/notif/notif'
 
 const App = () => {
-  const user = true
+  const user = false
 
   return (
 
