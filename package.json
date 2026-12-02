@@ -11,9 +11,13 @@
   },
   "dependencies": {
     "emoji-picker-react": "^5.1.4",
+    "firebase": "^9.14.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-toastify": "^11.2.0"
+  },
+  "overrides": {
+    "protobufjs": "^7.6.6"
   },
   "devDependencies": {
     "@types/react": "^18.2.66",
@@ -26,6 +30,8 @@
     "vite": "^7.3.8"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "@firebase/util@1.15.3": true,
+    "protobufjs@7.6.6": true
   }
 }
