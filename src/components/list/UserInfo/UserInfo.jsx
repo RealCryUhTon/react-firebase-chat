@@ -11,7 +11,9 @@ const UserInfo = () => {
 
         <div className="icons">
             <img src="./more.png" alt="" />
-            <img src="./edit.png" alt="" />
+            <button className="logout">
+              <img src="./signout.png" alt="" />
+            </button>
         </div>
     </div>
   )

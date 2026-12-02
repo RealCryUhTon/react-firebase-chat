@@ -1,4 +1,5 @@
 import "./ChatList.css"
+import AddUser from "./AddUser/addUser"
 import { useState } from "react"
 
 const ChatList = () => {
@@ -70,7 +71,8 @@ const ChatList = () => {
             <span>Jane Doe</span>
             <p>Hello!</p>
           </div>
-      </div> 
+      </div>
+      {addMode && <AddUser />} 
     </div>
   )
 }

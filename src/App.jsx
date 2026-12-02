@@ -1,13 +1,26 @@
 import List from './components/list/list'
 import Chat from './components/chat/chat'
 import Detail from './components/detail/detail'
+import Login from './components/login/login'
+import Notif from './components/notif/notif'
 
 const App = () => {
+  const user = true
+
   return (
+
     <div className='container'>
-      <List />
-      <Chat />
-      <Detail />
+      {
+        user ? (
+      <>
+        <List />
+        <Chat />
+        <Detail />
+      </>
+        ) : (
+        <Login />
+      )}
+      <Notif />
     </div>
   )
 }

@@ -22,10 +22,21 @@
     display: flex;
     gap: 20px;
 
-    img{
+    img, button{
         width: 35px;
         height: 35px;
+        border: none;
         cursor: pointer;
     }
+
+    button{
+        background-color: #d55050;
+        border-radius: 50%;
+        &:hover{
+            background-color: #d23737;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, .35);
+        }
+    }
+
 }
 
