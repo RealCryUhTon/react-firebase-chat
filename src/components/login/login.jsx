@@ -1,18 +1,32 @@
 import "./login.css";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import {createUserWithEmailAndPassword} from "firebase/auth"
+import {createUserWithEmailAndPassword, signInWithEmailAndPassword} from "firebase/auth"
 import { auth, db } from "../../lib/firebase";
 import {setDoc, doc} from "firebase/firestore"
 
 const Login = () =>{
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
-        toast.warn("Login not implemented yet!")
+        setLoading(true);
+        const formData = new FormData(e.target);
+        const {email, password} = Object.fromEntries(formData)
+
+        try{
+            const res = await signInWithEmailAndPassword(auth, email, password)
+            toast.success(`Successfully logged in!`)
+        } catch (error) {
+            toast.error(error.message)
+        } finally {
+            setLoading(false);
+        }
     }
 
+    const [loading, setLoading] = useState(false);
+
     const handleRegister = async (e) => {
+        setLoading(true);
         e.preventDefault();
         const formData = new FormData(e.target);
         const {username, email, password} = Object.fromEntries(formData)
@@ -31,11 +45,21 @@ const Login = () =>{
                 }
             )
 
+            await setDoc(
+                doc(db, "userChats", res.user.uid),
+                {
+                    chats: []
+                }
+            )
+
             toast.success(`Account created for ${username}! \n You can now log in!  `)
+            e.target.reset()
 
 
         } catch (error) {
             toast.error(error.message)
+        }finally{
+            setLoading(false)
         }
     }
 
@@ -60,9 +84,9 @@ const Login = () =>{
             <div className="item">
                 <h2>Sign In</h2>
                 <form onSubmit={handleLogin}>
-                    <input type="text" placeholder="Email" />
-                    <input type="password" placeholder="Password" />
-                    <button>Log In</button>
+                    <input type="text" placeholder="Email" name="email" />
+                    <input type="password" placeholder="Password" name="password" />
+                    <button disabled={loading}>{loading ? "Loading" : "Log In"}</button>
                 </form>
             </div>
 
@@ -80,7 +104,7 @@ const Login = () =>{
                     <input type="text" placeholder="Username" name="username" />
                     <input type="text" placeholder="Email" name="email" />
                     <input type="password" placeholder="Password" name="password" />
-                    <button>Sign Up</button>
+                    <button disabled={loading}>{loading ? "Loading" : "Sign Up"}</button>
                 </form>
             </div>
 
