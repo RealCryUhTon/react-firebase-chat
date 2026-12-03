@@ -46,13 +46,13 @@ const Login = () =>{
             )
 
             await setDoc(
-                doc(db, "userChats", res.user.uid),
+                doc(db, "userchats", res.user.uid),
                 {
                     chats: []
                 }
             )
 
-            toast.success(`Account created for ${username}! \n You can now log in!  `)
+            toast.success(`Account created successfully!`)
             e.target.reset()
 
 

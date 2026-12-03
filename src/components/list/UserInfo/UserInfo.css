@@ -16,6 +16,10 @@
         border-radius: 50%;
         object-fit: cover;
     }
+
+    h2{
+        font-size: clamp(1rem, 1vw + .75rem, 1.25rem);
+    }
 }
 
 .icons{

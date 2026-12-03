@@ -135,7 +135,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 20px;
-        border-top: 1px solid rgba(255, 255, 255, 0.125);
+        border-top: 1px solid #ffffff20;
         margin-top: auto;
 
 
@@ -160,6 +160,10 @@
             padding: 20px;
             border-radius: 20px;
             font-size: 16px;
+
+            &:disabled{
+                cursor: not-allowed;
+            }
         }
 
         .emote{
@@ -179,6 +183,11 @@
             border: none;
             border-radius: 5px;
             cursor: pointer;
+
+            &:disabled{
+                background-color: #ffffff20;
+                cursor: not-allowed;
+            }
         }
     }
 }
