@@ -34,7 +34,8 @@ To log in, enter your email and password, then click "Log In".
 To log out, click the door icon next to the three dots to log out!
 
 ### Adding Users
-Click the plus sign next to the search bar to reveal a user search menu. Search for the user you wish to add, then click "Add User." 
+Click the plus sign next to the search bar to reveal a user search menu. Search for the user you wish to add, then click "Add User."
+
 _note: this is case-sensitive. "John" will be different than "john"_
 
 ### Chatting & Capabilites
