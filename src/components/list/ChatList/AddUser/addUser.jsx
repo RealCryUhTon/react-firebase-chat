@@ -1,8 +1,9 @@
 import "./addUser.css"
 import {db} from "../../../../lib/firebase"
-import {collection, query, where, setDoc, doc, getDocs, serverTimestamp, updateDoc, arrayUnion} from "firebase/firestore"
+import {collection, query, where, setDoc, doc, getDocs, getDoc, arrayUnion} from "firebase/firestore"
 import { useState } from "react"
 import { useUserStore } from "../../../../lib/userStore"
+import { toast } from "react-toastify"
 
 const AddUser = () =>{
     const [user, setUser] = useState(null)
@@ -19,7 +20,12 @@ const AddUser = () =>{
             const querySnapshot = await getDocs(q)
 
             if(!querySnapshot.empty){
-                setUser(querySnapshot.docs[0].data())
+                const foundUser = querySnapshot.docs[0].data()
+                setUser(foundUser.id === currentUser.id ? null : foundUser)
+                if (foundUser.id === currentUser.id) toast.error("You cannot add yourself.")
+            } else {
+                setUser(null)
+                toast.error("User not found.")
             }
 
         }catch(error){
@@ -30,32 +36,42 @@ const AddUser = () =>{
 
     const handleAdd = async ()=>{
         const chatRef = collection(db, "chats")
-        const userChatsRef = collection(db, "userchats")
+        if (!user?.id || !currentUser?.id) return
 
         try{
             const newChatRef = doc(chatRef)
+            const currentChatsSnap = await getDoc(doc(db, "userchats", currentUser.id))
+            const currentChats = currentChatsSnap.data()?.chats || []
+
+            if (currentChats.some((chat) => chat.receiverId === user.id)) {
+                toast.info("You already have a chat with this user.")
+                return
+            }
+
             await setDoc(newChatRef,{
-                createdAt: serverTimestamp(),
+                createdAt: new Date(),
                 messages: [],
             })
 
-            await updateDoc(doc(userChatsRef, user.id), {
-                chats:arrayUnion({
+            await setDoc(doc(db, "userchats", user.id), {
+                chats: arrayUnion({
                     chatId: newChatRef.id,
                     lastMessage: "",
                     receiverId: currentUser.id,
                     updatedAt: Date.now()
                 })
-            })
+            }, { merge: true })
 
-            await updateDoc(doc(userChatsRef, currentUser.id), {
-                chats:arrayUnion({
+            await setDoc(doc(db, "userchats", currentUser.id), {
+                chats: arrayUnion({
                     chatId: newChatRef.id,
                     lastMessage: "",
                     receiverId: user.id,
                     updatedAt: Date.now()
                 })
-            })
+            }, { merge: true })
+
+            toast.success("User added.")
 
         }catch(error){
             console.log(error)

@@ -21,6 +21,8 @@ const ChatList = () => {
 
 
   useEffect(()=>{
+    if (!currentUser?.id) return undefined
+
     const unsub = onSnapshot(doc(db, "userchats", currentUser.id), async (res) => {
       const items = res.data()?.chats || [];
 
@@ -40,7 +42,7 @@ const ChatList = () => {
     return ()=>{
       unsub()
     }
-  }, [currentUser.id])
+  }, [currentUser?.id])
 
   const handleSelect = async (chat)=>{
 
@@ -51,6 +53,7 @@ const ChatList = () => {
 
     const chatIndex = userChats.findIndex(item=>item.chatId === chat.chatId)
 
+    if (chatIndex === -1) return
     userChats[chatIndex].isSeen = true;
 
     const userChatsRef = doc(db, "userchats", currentUser.id)
@@ -83,9 +86,9 @@ const ChatList = () => {
       style={{
         backgroundColor: chat?.isSeen ? "transparent" : "#518efe"
       }}>
-          <img src={chat.user.avatar || "./avatar.png"} alt="" />
+          <img src={chat.user?.avatar || "./avatar.png"} alt="" />
           <div className="texts">
-            <span>{chat.user.blocked.includes(currentUser.id) ? "User" : chat.user.username}</span>
+            <span>{chat.user?.blocked?.includes(currentUser?.id) ? "User" : chat.user?.username}</span>
             <p>{chat.lastMessage}</p>
           </div>
       </div>

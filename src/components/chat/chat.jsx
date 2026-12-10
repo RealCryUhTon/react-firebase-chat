@@ -1,18 +1,40 @@
 import "./chat.css"
 import EmojiPicker from "emoji-picker-react"
-import { arrayUnion, doc, getDoc, onSnapshot, updateDoc } from "firebase/firestore"
+import {
+  arrayUnion,
+  doc,
+  getDoc,
+  onSnapshot,
+  updateDoc,
+} from "firebase/firestore"
 import { useEffect, useRef, useState } from "react"
 import { db } from "../../lib/firebase"
 import { useChatStore } from "../../lib/chatStore"
 import { useUserStore } from "../../lib/userStore"
 import { toast } from "react-toastify"
 
+const getAvatarPath = (avatar) => {
+  if (!avatar) return "/avatar.png"
+
+  if (avatar.startsWith("/") || avatar.startsWith("./")) {
+    return avatar
+  }
+
+  return `/${avatar}`
+}
+
 const Chat = () => {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState("")
-  const [chat, setChat] = useState()
+  const [chat, setChat] = useState(null)
 
-  const { chatId, user, isCurrentUserBlocked, isRecevierBlocked } = useChatStore()
+  const {
+    chatId,
+    user,
+    isCurrentUserBlocked,
+    isRecevierBlocked,
+  } = useChatStore()
+
   const { currentUser } = useUserStore()
   const endRef = useRef(null)
 
@@ -21,30 +43,47 @@ const Chat = () => {
   }, [chat?.messages])
 
   useEffect(() => {
-    if (!chatId) return
+    if (!chatId) {
+      setChat(null)
+      return
+    }
 
-    const unSub = onSnapshot(doc(db, "chats", chatId), (res) => {
-      setChat(res.data())
-    })
+    const unsubscribe = onSnapshot(
+      doc(db, "chats", chatId),
+      (snapshot) => {
+        setChat(snapshot.data() || null)
+      },
+      (error) => {
+        console.error(error)
+        toast.error("Unable to load this chat.")
+      }
+    )
 
     return () => {
-      unSub()
+      unsubscribe()
     }
   }, [chatId])
 
-  const handleEmoji = (e) => {
-    setText((prev) => prev + e.emoji)
+  const handleEmoji = (emojiData) => {
+    setText((previousText) => previousText + emojiData.emoji)
     setOpen(false)
   }
 
-  const handleImage = (e) => {
+  const handleImage = () => {
     toast.error("Images not supported!")
   }
 
   const handleSend = async () => {
-    if (text.trim() === "") return
+    if (
+      text.trim() === "" ||
+      !chatId ||
+      !currentUser?.id ||
+      !user?.id
+    ) {
+      return
+    }
 
-    const currentText = text
+    const currentText = text.trim()
     setText("")
 
     try {
@@ -56,120 +95,164 @@ const Chat = () => {
         }),
       })
 
-      const userIDs = [currentUser.id, user.id]
+      const userIds = [currentUser.id, user.id]
 
       await Promise.all(
-        userIDs.map(async (id) => {
+        userIds.map(async (id) => {
           const userChatsRef = doc(db, "userchats", id)
           const userChatsSnapshot = await getDoc(userChatsRef)
 
-          if (userChatsSnapshot.exists()) {
-            const userChatsData = userChatsSnapshot.data()
-            const chatIndex = userChatsData.chats.findIndex(
-              (c) => c.chatId === chatId
-            )
+          if (!userChatsSnapshot.exists()) return
 
-            userChatsData.chats[chatIndex].lastMessage = currentText
-            userChatsData.chats[chatIndex].isSeen =
-              id === currentUser.id ? true : false
-            userChatsData.chats[chatIndex].updatedAt = Date.now()
+          const userChatsData = userChatsSnapshot.data()
+          const chats = userChatsData.chats || []
 
-            await updateDoc(userChatsRef, {
-              chats: userChatsData.chats,
-            })
-          }
+          const updatedChats = chats.map((chatItem) => {
+            if (chatItem.chatId !== chatId) {
+              return chatItem
+            }
+
+            return {
+              ...chatItem,
+              lastMessage: currentText,
+              isSeen: id === currentUser.id,
+              updatedAt: Date.now(),
+            }
+          })
+
+          await updateDoc(userChatsRef, {
+            chats: updatedChats,
+          })
         })
       )
     } catch (error) {
-      console.log(error)
-      setText(currentText) // Restore typed message if sending failed
+      console.error(error)
+      setText(currentText)
       toast.error(error.message)
     }
   }
 
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter" && text.trim() !== "") {
-      e.preventDefault()
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault()
       handleSend()
     }
   }
 
+  const messagingDisabled =
+    isCurrentUserBlocked || isRecevierBlocked
+
   return (
-    /*TOP SECTION*/
     <div className="chat">
       <div className="top">
         <div className="user">
-          <img src={user?.avatar || "./avatar.png"} alt="" />
+          <img
+            src={getAvatarPath(user?.avatar)}
+            alt={`${user?.username || "User"} avatar`}
+          />
+
           <div className="texts">
             <span>{user?.username || "Jane Doe"}</span>
+
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda
-              ut culpa minus odit fuga. Minima tempora nemo sit, soluta officiis
-              cum, officia est saepe sunt et asperiores, molestias non excepturi.
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              Assumenda ut culpa minus odit fuga.
             </p>
           </div>
         </div>
+
         <div className="icons">
-          <img src="./info.png" alt="" />
+          <img src="./info.png" alt="Chat information" />
         </div>
       </div>
 
-      {/* CENTER SECTION / MAIN CHAT */}
       <div className="center">
-        {chat?.messages?.map((message, index) => (
-          <div
-            className={
-              message.senderId === currentUser?.id ? "message own" : "message"
-            }
-            key={message?.createdAt?.seconds || index}
-          >
-            <img src="./avatar.png" alt="" />
-            <div className="texts">
-              {message.img && <img src={message.img} alt="" />}
-              <p>{message.text}</p>
-              <span>{/*message.createdAt*/}</span>
+        {chat?.messages?.map((message, index) => {
+          const isOwnMessage =
+            message.senderId === currentUser?.id
+
+          const avatarPath = isOwnMessage
+            ? getAvatarPath(currentUser?.avatar)
+            : getAvatarPath(user?.avatar)
+
+          return (
+            <div
+              className={
+                isOwnMessage ? "message own" : "message"
+              }
+              key={
+                `${message.senderId}-${
+                  message.createdAt?.seconds || index
+                }`
+              }
+            >
+              <img
+                src={avatarPath}
+                alt="Message sender avatar"
+              />
+
+              <div className="texts">
+                {message.img && (
+                  <img
+                    src={message.img}
+                    alt="Attached media"
+                  />
+                )}
+
+                <p>{message.text}</p>
+
+                <span>
+                  {/* Message timestamp can be added here */}
+                </span>
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
 
         <div ref={endRef} />
       </div>
 
-      {/* BOTTOM SECTION */}
       <div className="bottom">
         <div className="icons">
-          <img src="./img.png" alt="" onClick={handleImage} />
+          <img
+            src="./img.png"
+            alt="Send image"
+            onClick={handleImage}
+          />
         </div>
 
         <input
           type="text"
           placeholder={
-            isCurrentUserBlocked || isRecevierBlocked
+            messagingDisabled
               ? "Unable to Send Message"
               : "Send a message!"
           }
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(event) => setText(event.target.value)}
           onKeyDown={handleKeyDown}
-          disabled={isCurrentUserBlocked || isRecevierBlocked}
+          disabled={messagingDisabled}
         />
 
         <div className="emote">
           <img
             src="./emoji.png"
-            alt=""
-            onClick={() => setOpen((prev) => !prev)}
+            alt="Choose emoji"
+            onClick={() => setOpen((previous) => !previous)}
           />
 
           <div className="picker">
-            <EmojiPicker open={open} onEmojiClick={handleEmoji} />
+            <EmojiPicker
+              open={open}
+              onEmojiClick={handleEmoji}
+            />
           </div>
         </div>
 
         <button
           className="sendButton"
           onClick={handleSend}
-          disabled={isCurrentUserBlocked || isRecevierBlocked}
+          disabled={messagingDisabled}
         >
           Send
         </button>

@@ -1,6 +1,4 @@
 import {create} from "zustand"
-import {doc, getDoc} from "firebase/firestore"
-import { db } from "./firebase"
 import { useUserStore } from "./userStore"
 
 export const useChatStore = create((set) => ({
@@ -10,39 +8,51 @@ export const useChatStore = create((set) => ({
     isRecevierBlocked: false,
     changeChat: (chatId, user)=>{
         const {currentUser} = useUserStore.getState()
-        //check if user is blocked
-        if(currentUser.blocked.includes(currentUser.id)){
+        const currentUserBlocked = Array.isArray(currentUser?.blocked)
+            && currentUser.blocked.includes(user?.id)
+        const receiverBlocked = Array.isArray(user?.blocked)
+            && user.blocked.includes(currentUser?.id)
+
+        if(currentUserBlocked){
             return set({
                 chatId,
-                user: null,
+                user,
                 isCurrentUserBlocked: true,
-                isRecevierBlocked: false,                
+                isRecevierBlocked: receiverBlocked,
             })
         }
-        //check if recevier is blocked
-        else if(currentUser.blocked.includes(user.id)){
-            return set({
-                chatId,
-                user: user,
-                isCurrentUserBlocked: false,
-                isRecevierBlocked: true,                
-            })
-        }else{
-
         return set({
             chatId,
-            user: user,
+            user,
             isCurrentUserBlocked: false,
-            isRecevierBlocked: false
+            isRecevierBlocked: receiverBlocked,
         })
-        }
     },
 
     changeBlock:()=>{
-        set(state=>({
-            ...state, 
-            isRecevierBlocked: !state.isRecevierBlocked,
-        }))
+        set((state) => {
+            if (!state.user) return state
+
+            const { currentUser } = useUserStore.getState()
+            const blocked = Array.isArray(currentUser?.blocked)
+                ? currentUser.blocked
+                : []
+            const isBlocked = !state.isCurrentUserBlocked
+            const nextBlocked = isBlocked
+                ? [...new Set([...blocked, state.user.id])]
+                : blocked.filter((id) => id !== state.user.id)
+
+            useUserStore.setState({
+                currentUser: currentUser
+                    ? { ...currentUser, blocked: nextBlocked }
+                    : currentUser,
+            })
+
+            return {
+                ...state,
+                isCurrentUserBlocked: isBlocked,
+            }
+        })
     },
     
 }))

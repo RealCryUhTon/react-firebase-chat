@@ -6,20 +6,19 @@ import { db } from "../../lib/firebase"
 import { toast } from "react-toastify"
 
 const Detail = () => {
-  // Added changeBlock here
   const { user, isCurrentUserBlocked, isRecevierBlocked, changeBlock } = useChatStore()
   const { currentUser } = useUserStore()
 
   const handleBlock = async () => {
-    if (!user) return
+    if (!user || !currentUser?.id) return
     const userDocRef = doc(db, "users", currentUser.id)
 
     try {
       await updateDoc(userDocRef, {
-        blocked: isRecevierBlocked ? arrayRemove(user.id) : arrayUnion(user.id),
+        blocked: isCurrentUserBlocked ? arrayRemove(user.id) : arrayUnion(user.id),
       })
       changeBlock()
-      toast.success(isRecevierBlocked ? "User Unblocked!" : "User Blocked!")
+      toast.success(isCurrentUserBlocked ? "User Unblocked!" : "User Blocked!")
     } catch (error) {
       console.log(error)
       toast.error(error.message)
@@ -31,11 +30,9 @@ const Detail = () => {
       <div className="user">
         <img src={user?.avatar || "./avatar.png"} alt="" />
         <h2>{user?.username}</h2>
-        <button onClick={handleBlock} disabled={isCurrentUserBlocked}>
+        <button onClick={handleBlock}>
           {isCurrentUserBlocked
-            ? "Unable to Message User"
-            : isRecevierBlocked
-            ? "User Blocked"
+            ? "Unblock User"
             : "Block User"}
         </button>
       </div>
