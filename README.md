@@ -50,7 +50,7 @@ You can search for users you have added by typing in the name of user you wish t
 _note: blocking users is currently bugged. Users that are supposed to be blocked can still send messages to the blocker._
 
 ## Open Source Disclosure
-This final project was developed for ART 251 at California State University, East Bay by Cryton Gill-Branion.
+This final project was developed for ART 356 at California State University, East Bay by Cryton Gill-Branion.
 
 This project is free to use, edit, modify, and/or distribute, for commerical or non-commerical use.
 
