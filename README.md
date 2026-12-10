@@ -61,7 +61,7 @@ You can block users you do not wish to chat with by clicking the "Block User" bu
 ## Open Source Disclosure
 This final project was developed for ART 356 at California State University, East Bay by Cryton Gill-Branion.
 
-This project is free to use, edit, modify, and/or distribute, for commerical or non-commerical use.
+This project is free to use, modify, and/or distribute, for commerical or non-commerical use (remember to replace the stock images!).
 
 ## Development Disclosure
 
