@@ -1,7 +1,7 @@
 # Welcome
 This is Commune!
 
-![public/facivon.png]
+![Commune Logo](public/favicon.png)
  
 A real-time, minimalistic, chatting application created as a student project.
 
