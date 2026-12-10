@@ -11,19 +11,49 @@ A real-time, minimalistic, chatting application created as a student project.
 
 Commune is a prototype alternative to other applications like Discord, exploring the possibility of a program with similar use-cases with a more casual theme.
 
-Ideally, this project also explores the posibility of greater user customization in comparison to competitors, lowering the amount of monetary barriers for such cusotmization. 
+Ideally, this project would also explore the posibility of greater user customization in comparison to competitors, lowering the amount of monetary barriers for such customization. 
 
 
 
 ## Who is This For?
+Commune is for casual users, who want a fast lightweight program to talk to others! 
 
 
+## How to Use:
 
-## How to Use
+### Where to go
+Go to [commune.bonto.page](commune.bonto.page) in your preferred browser to access and use the application.
 
+_desktop & mobile is supported!_
 
+### Account Registration / Login / Logout
+At the welcome page create an account on the right side by: entering a username, your email, creating a password, then register by clicking "Sign Up".
 
-## Disclosure
+To log in, enter your email and password, then click "Log In".
+
+To log out, click the door icon next to the three dots to log out!
+
+### Adding Users
+Click the plus sign next to the search bar to reveal a user search menu. Search for the user you wish to add, then click "Add User." 
+_note: this is case-sensitive. "John" will be different than "john"_
+
+### Chatting & Capabilites
+Chatting with a user is fast and easy. Simply type what you wish to say in the chat bar and click "Send" (you can also press "Enter" on desktop).
+
+You can send emojis by using your device's built in emoji selector, or by clicking the emoticon to the right of the chat bar.
+
+_note: images are not yet supported in chat_
+
+You can search for users you have added by typing in the name of user you wish to find in the search bar.
+
+_note: blocking users is currently bugged. Users that are supposed to be blocked can still send messages to the blocker._
+
+## Open Source Disclosure
+This final project was developed for ART 251 at California State University, East Bay by Cryton Gill-Branion.
+
+This project is free to use, edit, modify, and/or distribute, for commerical or non-commerical use.
+
+## Development Disclosure
 
 _Commune was created using the Lama Chat Dev Starter Template, and developed alonside their video tutorial._
 
@@ -50,7 +80,7 @@ Avatar Icons - [Getty Images](https://www.gettyimages.com/detail/illustration/pe
 
 # AI Credits
 
-favicon - AI GENERATED | CHATGPT --> _"create a sleek modern icon for a messaging app called Commune, similar to discord but intended for casual users, not professional or gamers" & "create another variant but with cool tones and a water based theme"_
+favicon / commune logo - AI GENERATED | CHATGPT --> _"create a sleek modern icon for a messaging app called Commune, similar to discord but intended for casual users, not professional or gamers" & "create another variant but with cool tones and a water based theme"_
 
 splash - AI GENERATED | CHATGPT--> _"create a full banner" (in repsonse to above prompt)_
 
