@@ -1,5 +1,7 @@
 # Welcome
 This is Commune!
+
+![public/facivon.png]
  
 A real-time, minimalistic, chatting application created as a student project.
 
@@ -7,7 +9,7 @@ A real-time, minimalistic, chatting application created as a student project.
 
 ## What is Commune?
 
-Commune is a prototype alternative to other applications like Discord, exploring the possibility of a program with similar use-cases under with a more casual theme.
+Commune is a prototype alternative to other applications like Discord, exploring the possibility of a program with similar use-cases with a more casual theme.
 
 Ideally, this project also explores the posibility of greater user customization in comparison to competitors, lowering the amount of monetary barriers for such cusotmization. 
 
@@ -35,11 +37,16 @@ _AI Assistance was used in this programs development._
 
 # Credits
 
-Assets and Template - Lava Chat Dev Starter Template
+Assets and Template - [Lava Chat Dev Starter Template](https://github.com/safak/react-firebase-chat)
 
-background image - [Pixaby](https://pixabay.com/photos/water-drops-blue-liquid-clear-839590/)
+Background Images: - Pixaby
+    [Background 1](https://pixabay.com/photos/water-drops-blue-liquid-clear-839590/)
+    [Background 2](https://pixabay.com/photos/feather-ease-slightly-blue-airy-3010848/)
+    [Background 3](https://pixabay.com/photos/colorful-pencils-submerged-2137080/)
 
-sign out icon - [FlatIcon](https://www.flaticon.com/free-icon/sign-out_8345293)
+Sign Out Icon - [FlatIcon](https://www.flaticon.com/free-icon/sign-out_8345293)
+
+Avatar Icons - [Getty Images](https://www.gettyimages.com/detail/illustration/people-avatar-icon-set-royalty-free-illustration/1604667518)
 
 # AI Credits
 
