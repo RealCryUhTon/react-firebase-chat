@@ -1,9 +1,9 @@
 import "./login.css";
 import { useState } from "react";
-import { toast } from "react-toastify";
 import {createUserWithEmailAndPassword, signInWithEmailAndPassword} from "firebase/auth"
 import { auth, db } from "../../lib/firebase";
 import {setDoc, doc} from "firebase/firestore"
+import { toast } from "react-toastify";
 
 const Login = () =>{
 
@@ -75,6 +75,8 @@ const Login = () =>{
             file: file,
             url: URL.createObjectURL(file)
         });
+
+        toast.error("Images not supported: avatar unable to be saved")
     }
 };
 

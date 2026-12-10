@@ -65,7 +65,7 @@
         scroll-behavior: smooth;
         display: flex;
         flex-direction: column;
-        gap: 30px;
+        gap: 5px;
 
 /* Messages */
         .message{
